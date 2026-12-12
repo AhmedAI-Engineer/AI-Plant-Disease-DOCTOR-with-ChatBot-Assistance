@@ -1,6 +1,8 @@
 # AI Plant Doctor — Leaf Disease Detection & Advisory Chatbot
 
-A computer vision and conversational AI application built with **YOLOv8 (Ultralytics)**, **Streamlit**, and **Google Gemini 2.0 Flash** (`google-genai`) that detects plant leaf diseases from uploaded images, renders annotated predictions with confidence scores, maps detections to structured symptoms and treatment guidance, and provides an interactive sidebar Q&A assistant.
+🌐 **Live Web App:** [ahmedai-engineer.github.io/AI-Plant-Disease-DOCTOR-with-ChatBot-Assistance](https://ahmedai-engineer.github.io/AI-Plant-Disease-DOCTOR-with-ChatBot-Assistance/)
+
+A computer vision and conversational AI application built with **YOLOv8 (Ultralytics)**, **Streamlit**, **FastAPI**, and **Google Gemini 2.0 Flash** (`google-genai`) that detects plant leaf diseases from uploaded images, renders annotated predictions with confidence scores, maps detections to structured symptoms and treatment guidance, and provides an interactive advisory assistant—including a live zero-setup web demo.
 
 ---
 
@@ -33,10 +35,17 @@ A computer vision and conversational AI application built with **YOLOv8 (Ultraly
 
 ```text
 AI-Plant-Disease-DOCTOR-with-ChatBot-Assistance/
+├── docs/
+│   └── index.html       # Live interactive web app (leaf detector, 5 sample scans, Plant Doctor chat)
+├── backend/
+│   ├── main.py          # FastAPI server wrapping YOLOv8 model.pt + Gemini 2.0 Flash (/predict, /chat)
+│   └── requirements.txt # FastAPI + YOLOv8 server dependencies
 ├── app.py               # Streamlit web app (YOLOv8 inference + Gemini sidebar chatbot)
 ├── model.pt             # Trained YOLOv8 weights
 ├── disease_info.json    # Structured symptoms and treatment recommendations by class
 ├── opencv.py            # CLI Ultralytics YOLO inference script (image or webcam)
+├── render.yaml          # Render Web Service config for FastAPI backend
+├── vercel.json          # Vercel static config for docs/index.html
 ├── .env.example         # Environment variable template for GOOGLE_API_KEY
 ├── requirements.txt     # Python dependencies
 ├── .devcontainer/       # Dev container configuration
